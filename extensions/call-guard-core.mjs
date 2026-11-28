@@ -834,8 +834,10 @@ export function classifyCall(command, options = {}) {
 		// `set -o pipefail` в этой же команде делает `$?` верным — тогда правки нет.
 		pipefail = segments.some((segment) => PIPEFAIL_SEGMENT.test(unwrapped(segment).trim()));
 		// Отказ остаётся только там, где подстановка `$?` принадлежит подстановке, а не конвейеру
-		// командной строки: `x=$(cmd | tail …; echo $?)` — код печатает сама подстановка.
-		if (!pipefail && EXIT_STATUS_IN_SUBSTITUTION.test(trimmed)) {
+		// командной строки: `x=$(cmd | tail …; echo $?)` — код печатает сама подстановка. Ищется она
+		// в `parsed`, а не в `trimmed`: тело heredoc — данные, и `$( … $? )` из примера не делает
+		// вызов подстановкой (#101 п.2, тот же дефект, что и с правилом чтения).
+		if (!pipefail && EXIT_STATUS_IN_SUBSTITUTION.test(parsed)) {
 			return {
 				allowed: false,
 				reason: "Конвейер в `head`/`tail` и `$?` после него — внутри `$( … )`: код возврата принадлежит подстановке, а `pipefail` в начало строки его не исправит.",

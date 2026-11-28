@@ -395,6 +395,19 @@ test("`$?` внутри `$( … )` по-прежнему отказ", () => {
 	assert.equal(verdict.allowed, false);
 	assert.match(verdict.reason, /внутри `\$\( … \)`/);
 	assert.match(verdict.hint, /PIPESTATUS/);
+
+	// `$( … $? )` внутри тела heredoc — данные, а не подстановка вызова (#101 п.2): иначе отказ
+	// возвращается ровно там, откуда его убрали, — на `gh issue create --body-file … <<'EOF'`,
+	// где в теле приведён этот пример.
+	const heredoc = [
+		"gh issue create --body-file /tmp/body.md <<'EOF'",
+		"Было: x=$(make test | tail -3; echo $?)",
+		"EOF",
+		"foo | tail -2; echo $?",
+	].join("\n");
+	const patched = classifyCall(heredoc);
+	assert.equal(patched.allowed, true, patched.reason);
+	assert.match(patched.note, /set -o pipefail/);
 });
 
 test("код возврата берётся законно: PIPESTATUS, без конвейера, с pipefail", () => {
