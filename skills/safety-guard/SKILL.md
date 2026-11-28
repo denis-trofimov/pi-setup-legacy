@@ -35,14 +35,7 @@ REASON (if applicable): One-line reason for performing this action
 
 ## Disable / Enable
 
-Safety Guard is enforced by the companion Pi extension when installed.
-
-- `/safety enable` turns enforcement on.
-- `/safety disable` turns enforcement off.
-- `/safety status` shows current state.
-
-Compatibility aliases are also available:
-
-- `/permissions enable`
-- `/permissions disable`
-- `/permissions status`
+This skill is advisory only: it is the prompt half of Safety Guard and enforces nothing by
+itself. The companion Pi extension that provided `/safety` and `/permissions` is not part of
+this setup, so there is no switch here — an action is either asked about because this skill
+says to ask, or it is not.

@@ -29,8 +29,7 @@
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.2"
   },
   "extensions": [
-    "-builtin:mcp",
-    "-extensions/safety-guard.ts"
+    "-builtin:mcp"
   ],
   "defaultTools": [
     "+codemode"

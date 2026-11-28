@@ -82,7 +82,6 @@ Do **not** install this checkout as an active Pi package in normal use. Loading 
   - themed startup welcome card with `/welcome updates on|off`
   - `/context` usage breakdown for startup tokens, messages, and tool calls (scrollback output; not added to model context)
   - `/filechanges` review/accept/decline workflow for Pi-made `edit`/`write` changes
-  - `/safety` and `/permissions` guard rails for risky shell/file actions
   - custom footer with input/output/reasoning tokens, cost, context %, tokens/sec, model, thinking level, and git branch
   - `/local-models` manager for OpenAI-compatible local endpoints such as Ollama, LM Studio, RunPod, or llama.cpp servers
 - `themes/` — versioned copies of custom themes
@@ -436,8 +435,6 @@ This repo currently includes these Pi customizations.
 /filechanges                  # inspect tracked edit/write changes and diffs
 /filechanges-accept [force]   # keep files and clear the filechanges log
 /filechanges-decline [force]  # revert tracked Pi-made changes
-/safety enable|disable|status # manage Safety Guard
-/permissions ...              # alias for /safety
 /local-models                 # add, refresh, remove, and select local LLM endpoints
 ```
 
@@ -446,13 +443,6 @@ This repo currently includes these Pi customizations.
 - `/context` estimates startup prompt, skills, context files, selected tools, messages, and tool-call result usage.
 - `/filechanges` tracks successful Pi `edit` and `write` tool calls, stores baselines in the session, shows a status/widget, renders diffs, and can accept or revert all tracked changes.
 - Non-interactive accept/decline requires `force` to avoid accidental destructive reverts.
-
-### Safety Guard
-
-- Injects a short safety instruction before agent start.
-- Blocks or asks for confirmation before destructive/risky actions not explicitly requested by the user.
-- Detects force pushes, amend/rebase/reset hard, branch/tag deletion, recursive deletion, protected path writes, package removals, service changes, broad `sudo`, and context purge.
-- In git repos, normal recoverable edits are allowed without extra prompts.
 
 ### Local models
 
